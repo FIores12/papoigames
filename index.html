@@ -110,7 +110,44 @@ let modo='juegos';const L=document.getElementById('lista');
 function render(){L.innerHTML='';(modo==='juegos'?J:M).forEach((g,i)=>{L.innerHTML+=`<div class="item" onclick="ver(this,${i})"><span class="icono">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></div>`;});}
 function cambiarModo(m){modo=m;document.getElementById('tabJ').classList.toggle('activa',m==='juegos');document.getElementById('tabM').classList.toggle('activa',m==='musica');document.getElementById('logoTxt').innerText=m==='juegos'?'🎮 PapoiGames':'🎵 PapoiMusic';document.getElementById('txtInicio').innerText=m==='juegos'?'Selecciona un juego de la lista para ver su información':'Selecciona un artista o género para ver su información';document.getElementById('q').value='';cerrar();render();}
 function filtrar(){const txt=document.getElementById('q').value.toLowerCase();let v=0;document.querySelectorAll('.item').forEach(el=>{const ok=el.innerText.toLowerCase().includes(txt);el.style.display=ok?'flex':'none';if(ok)v++;});document.getElementById('vacio').style.display=v?'none':'block';}
-function ver(el,i){document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));el.classList.add('activo');const g=(modo==='juegos'?J:M)[i];document.getElementById('t').innerText=g[0]+' '+g[1];document.getElementById('lbl1').innerText=modo==='juegos'?'📖 ¿De qué trata?':'🎵 Estilo y Éxitos';document.getElementById('lbl2').innerText=modo==='juegos'?'🏢 Desarrollador':'💿 Sello / Disquera';document.getElementById('lbl3').innerText=modo==='juegos'?'🕹️ Plataformas':'🎧 Dónde escuchar';document.getElementById('lbl4').innerText=modo==='juegos'?'🌐 Sitio Oficial':'▶️ Escuchar ahora';document.getElementById('d').innerText=g[3];document.getElementById('c').innerText=g[4];const btnU=document.getElementById('u');const btnYt=document.getElementById('yt');if(modo==='musica'){document.getElementById('p').innerText='Spotify, YouTube Music, Apple Music';btnU.href='https://spotify.com(g[1]);btnU.innerText='🟢 Spotify ↗';btnU.style.background='#1db954';btnYt.style.display='inline-block';btnYt.href='https://youtube.com(g[1]);}else{document.getElementById('p').innerText=g[5];btnU.href=g[6];btnU.innerText='Ir a la página oficial ↗';btnU.style.background='#38bdf8';btnYt.style.display='none';}document.getElementById('inicio').style.display='none';document.getElementById('info').style.display='flex';document.getElementById('panel').classList.add('abierto');}
-function cerrar(){document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));document.getElementById('info').style.display='none';document.getElementById('inicio').style.display='flex';document.getElementById('panel').classList.remove('abierto');}
+function ver(el,i){
+  document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));
+  el.classList.add('activo');
+  const g=(modo==='juegos'?J:M)[i];
+  document.getElementById('t').innerText=g[0]+' '+g[1];
+  document.getElementById('lbl1').innerText=modo==='juegos'?'📖 ¿De qué trata?':'🎵 Estilo y Éxitos';
+  document.getElementById('lbl2').innerText=modo==='juegos'?'🏢 Desarrollador':'💿 Sello / Disquera';
+  document.getElementById('lbl3').innerText=modo==='juegos'?'🕹️ Plataformas':'🎧 Dónde escuchar';
+  document.getElementById('lbl4').innerText=modo==='juegos'?'🌐 Sitio Oficial':'▶️ Escuchar ahora';
+  document.getElementById('d').innerText=g[3];
+  document.getElementById('c').innerText=g[4];
+  const btnU=document.getElementById('u');
+  const btnYt=document.getElementById('yt');
+  if(modo==='musica'){
+    document.getElementById('p').innerText='Spotify, YouTube Music, Apple Music';
+    btnU.href='https://spotify.com(g[1]);
+    btnU.innerText='🟢 Spotify ↗';
+    btnU.style.background='#1db954';
+    btnYt.style.display='inline-block';
+    btnYt.href='https://youtube.com(g[1]);
+  }else{
+    document.getElementById('p').innerText=g[5];
+    btnU.href=g[6];
+    btnU.innerText='Ir a la página oficial ↗';
+    btnU.style.background='#38bdf8';
+    btnYt.style.display='none';
+  }
+  document.getElementById('inicio').style.display='none';
+  document.getElementById('info').style.display='flex';
+  document.getElementById('panel').classList.add('abierto');
+}
+function cerrar(){
+  document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));
+  document.getElementById('info').style.display='none';
+  document.getElementById('inicio').style.display='flex';
+  document.getElementById('panel').classList.remove('abierto');
+}
 render();
-</script></body></html>
+</script>
+</body>
+</html>
