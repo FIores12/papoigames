@@ -36,7 +36,7 @@
   <div class="item" onclick="ver(this, 'gta')"><span class="icono">🚔</span><div><b>GTA</b><p>Mundo abierto y acción</p></div></div>
   <div class="item" onclick="ver(this, 'roblox')"><span class="icono">🟥</span><div><b>Roblox</b><p>Creación y multijugador</p></div></div>
   <div class="item" onclick="ver(this, 'fortnite')"><span class="icono">🪂</span><div><b>Fortnite</b><p>Battle Royale</p></div></div>
- <div class="item" onclick="ver(this, 'minecraft')"><span class="icono">⛏️</span><div><b>Minecraft</b><p>Construcción y supervivencia</p></div></div>
+  <div class="item" onclick="ver(this, 'minecraft')"><span class="icono">⛏️</span><div><b>Minecraft</b><p>Construcción y supervivencia</p></div></div>
 </div>
 
 <div class="chat" id="panel">
@@ -56,8 +56,9 @@ const datos = {
   resident: { t: "🧟 Resident Evil", d: "Saga de terror y supervivencia donde enfrentas brotes virales, zombis y criaturas de la corporación Umbrella.", c: "Capcom", p: "PC, PlayStation, Xbox, Nintendo Switch" },
   gta: { t: "🚔 Grand Theft Auto (GTA)", d: "Juego de acción en mundo abierto donde exploras ciudades gigantes, cumples misiones y juegas en línea.", c: "Rockstar Games", p: "PC, PlayStation, Xbox" },
   roblox: { t: "🟥 Roblox", d: "Plataforma multijugador donde millones de usuarios crean y juegan sus propios mundos y minijuegos.", c: "Roblox Corporation", p: "PC, Celulares, Xbox, PlayStation" },
-  fortnite: { t: "🪂 Fortnite", d: "Battle Royale de 100 jugadores en una isla con modos de construcción, cero construcción y mapas creativos.", c: "Epic Games", p: "PC, PlayStation, Xbox, Switch, Android" }
-  minecraft: { t: "⛏️ Minecraft", d: "Juego de construcción y aventuras con bloques en mundos infinitos generados al azar.", c: "Mojang Studios", p: "PC, PlayStation, Xbox, Switch, Celulares" };
+  fortnite: { t: "🪂 Fortnite", d: "Battle Royale de 100 jugadores en una isla con modos de construcción, cero construcción y mapas creativos.", c: "Epic Games", p: "PC, PlayStation, Xbox, Switch, Android" },
+  minecraft: { t: "⛏️ Minecraft", d: "Juego de construcción y aventuras con bloques en mundos infinitos generados al azar.", c: "Mojang Studios", p: "PC, PlayStation, Xbox, Switch, Celulares" }
+};
 
 function ver(el, id) {
   document.querySelectorAll('.item').forEach(i => i.classList.remove('activo'));
