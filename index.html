@@ -106,10 +106,35 @@ const M=[
 ["🦋","Kendrick Lamar","Hip-Hop / Rap","Rapero ganador del premio Pulitzer reconocido por sus letras profundas y éxitos como HUMBLE., DNA. y Not Like Us.","pgLang / Interscope"],
 ["🤠","Christian Nodal","Regional Mexicano","Cantante mexicano famoso por fusionar mariachi y norteño en éxitos como Adiós Amor y Botella Tras Botella.","Sony Music Latin"]
 ];
-let modo='juegos';const L=document.getElementById('lista');
-function render(){L.innerHTML='';(modo==='juegos'?J:M).forEach((g,i)=>{L.innerHTML+=`<div class="item" onclick="ver(this,${i})"><span class="icono">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></div>`;});}
-function cambiarModo(m){modo=m;document.getElementById('tabJ').classList.toggle('activa',m==='juegos');document.getElementById('tabM').classList.toggle('activa',m==='musica');document.getElementById('logoTxt').innerText=m==='juegos'?'🎮 PapoiGames':'🎵 PapoiMusic';document.getElementById('txtInicio').innerText=m==='juegos'?'Selecciona un juego de la lista para ver su información':'Selecciona un artista o género para ver su información';document.getElementById('q').value='';cerrar();render();}
-function filtrar(){const txt=document.getElementById('q').value.toLowerCase();let v=0;document.querySelectorAll('.item').forEach(el=>{const ok=el.innerText.toLowerCase().includes(txt);el.style.display=ok?'flex':'none';if(ok)v++;});document.getElementById('vacio').style.display=v?'none':'block';}
+let modo='juegos';
+const L=document.getElementById('lista');
+function render(){
+  L.innerHTML='';
+  const arr=modo==='juegos'?J:M;
+  arr.forEach((g,i)=>{
+    L.innerHTML+=`<div class="item" onclick="ver(this,${i})"><span class="icono">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></div>`;
+  });
+}
+function cambiarModo(m){
+  modo=m;
+  document.getElementById('tabJ').classList.toggle('activa',m==='juegos');
+  document.getElementById('tabM').classList.toggle('activa',m==='musica');
+  document.getElementById('logoTxt').innerText=m==='juegos'?'🎮 PapoiGames':'🎵 PapoiMusic';
+  document.getElementById('txtInicio').innerText=m==='juegos'?'Selecciona un juego de la lista para ver su información':'Selecciona un artista o género para ver su información';
+  document.getElementById('q').value='';
+  cerrar();
+  render();
+}
+function filtrar(){
+  const txt=document.getElementById('q').value.toLowerCase();
+  let v=0;
+  document.querySelectorAll('.item').forEach(el=>{
+    const ok=el.innerText.toLowerCase().includes(txt);
+    el.style.display=ok?'flex':'none';
+    if(ok)v++;
+  });
+  document.getElementById('vacio').style.display=v?'none':'block';
+}
 function ver(el,i){
   document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));
   el.classList.add('activo');
@@ -125,11 +150,16 @@ function ver(el,i){
   const btnYt=document.getElementById('yt');
   if(modo==='musica'){
     document.getElementById('p').innerText='Spotify, YouTube Music, Apple Music';
-    btnU.href='https://spotify.com(g[1]);
+    const sp=new URL('https://spotify.com');
+    sp.pathname='/search/'+encodeURIComponent(g[1]);
+    btnU.href=sp.href;
     btnU.innerText='🟢 Spotify ↗';
     btnU.style.background='#1db954';
+    const yt=new URL('https://youtube.com');
+    yt.pathname='/results';
+    yt.searchParams.set('search_query',g[1]);
+    btnYt.href=yt.href;
     btnYt.style.display='inline-block';
-    btnYt.href='https://youtube.com(g[1]);
   }else{
     document.getElementById('p').innerText=g[5];
     btnU.href=g[6];
