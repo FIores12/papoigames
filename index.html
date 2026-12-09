@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>PapoiGames</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#0b141a;color:#e9edef;display:flex;height:100vh}.lista{width:320px;background:#111b21;border-right:1px solid #222e35;display:flex;flex-direction:column}.header{background:#202c33;padding:15px;color:#38bdf8;font-size:1.25rem;font-weight:bold}.buscador-caja{padding:10px;border-bottom:1px solid #222e35}.buscador{width:100%;padding:9px;border-radius:8px;border:none;background:#202c33;color:#e9edef;outline:none}.items-contenedor{flex:1;overflow-y:auto}.item{padding:13px;border-bottom:1px solid #222e35;cursor:pointer;display:flex;gap:12px;align-items:center}.item:hover,.item.activo{background:#2a3942}.icono{font-size:1.4rem;background:#202c33;padding:8px;border-radius:50%}.item p{color:#8696a0;font-size:.8rem;margin-top:2px}.sin-resultados{display:none;text-align:center;color:#8696a0;padding:20px}.chat{flex:1;display:flex;flex-direction:column}.vacio{flex:1;display:flex;align-items:center;justify-content:center;color:#8696a0;text-align:center;padding:20px}.detalle{display:none;flex-direction:column;height:100%}.top{background:#202c33;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}.btn{background:#374151;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}.mensajes{padding:20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}.burbuja{background:#202c33;padding:14px;border-radius:0 12px 12px 12px;max-width:600px;border-left:4px solid #38bdf8;line-height:1.45}.burbuja b{color:#38bdf8;display:block;margin-bottom:4px}.btn-oficial{display:inline-block;margin-top:6px;background:#38bdf8;color:#0b141a;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:bold}@media(max-width:700px){.lista{width:100%}.chat{display:none;position:fixed;inset:0;background:#0b141a}.chat.abierto{display:flex}}</style></head><body>
-<div class="lista"><div class="header">🎮 PapoiGames (50)</div><div class="buscador-caja"><input class="buscador" id="q" placeholder="🔍 Buscar juego..." onkeyup="filtrar()"></div><div class="items-contenedor" id="lista"></div><div class="sin-resultados" id="vacio">No se encontró ese juego</div></div>
-<div class="chat" id="panel"><div class="vacio" id="inicio"><h2>Selecciona un juego para ver su ficha</h2></div><div class="detalle" id="info"><div class="top"><b id="t" style="font-size:1.15rem"></b><button class="btn" onclick="cerrar()">✕ Cerrar</button></div><div class="mensajes"><div class="burbuja"><b>📖 ¿De qué trata?</b><span id="d"></span></div><div class="burbuja"><b>🏢 Desarrollador</b><span id="c"></span></div><div class="burbuja"><b>🕹️ Plataformas</b><span id="p"></span></div><div class="burbuja"><b>🌐 Sitio Oficial</b><a id="u" href="#" target="_blank" class="btn-oficial">Ir a la página oficial ↗</a></div></div></div></div>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>PapoiHub - Juegos y Música</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#0b141a;color:#e9edef;display:flex;height:100vh}.lista{width:330px;background:#111b21;border-right:1px solid #222e35;display:flex;flex-direction:column}.header{background:#202c33;padding:15px 15px 10px;color:#38bdf8;font-size:1.25rem;font-weight:bold;display:flex;justify-content:space-between;align-items:center}.tabs{display:flex;background:#202c33;padding:0 10px 10px;gap:8px}.tab{flex:1;padding:8px;border:none;border-radius:8px;background:#111b21;color:#8696a0;font-weight:bold;cursor:pointer;transition:.2s}.tab.activa{background:#38bdf8;color:#0b141a}.buscador-caja{padding:10px;border-bottom:1px solid #222e35}.buscador{width:100%;padding:9px;border-radius:8px;border:none;background:#202c33;color:#e9edef;outline:none}.items-contenedor{flex:1;overflow-y:auto}.item{padding:13px;border-bottom:1px solid #222e35;cursor:pointer;display:flex;gap:12px;align-items:center}.item:hover,.item.activo{background:#2a3942}.icono{font-size:1.4rem;background:#202c33;padding:8px;border-radius:50%}.item p{color:#8696a0;font-size:.8rem;margin-top:2px}.sin-resultados{display:none;text-align:center;color:#8696a0;padding:20px}.chat{flex:1;display:flex;flex-direction:column}.vacio{flex:1;display:flex;align-items:center;justify-content:center;color:#8696a0;text-align:center;padding:20px}.detalle{display:none;flex-direction:column;height:100%}.top{background:#202c33;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}.btn{background:#374151;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}.mensajes{padding:20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}.burbuja{background:#202c33;padding:14px;border-radius:0 12px 12px 12px;max-width:600px;border-left:4px solid #38bdf8;line-height:1.45}.burbuja b{color:#38bdf8;display:block;margin-bottom:4px}.btn-oficial{display:inline-block;margin-top:6px;background:#38bdf8;color:#0b141a;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:bold}@media(max-width:700px){.lista{width:100%}.chat{display:none;position:fixed;inset:0;background:#0b141a}.chat.abierto{display:flex}}</style></head><body>
+<div class="lista"><div class="header"><span id="logoTxt">🎮 PapoiGames</span></div><div class="tabs"><button class="tab activa" id="tabJ" onclick="cambiarModo('juegos')">🎮 Juegos (50)</button><button class="tab" id="tabM" onclick="cambiarModo('musica')">🎵 Música (15)</button></div><div class="buscador-caja"><input class="buscador" id="q" placeholder="🔍 Buscar..." onkeyup="filtrar()"></div><div class="items-contenedor" id="lista"></div><div class="sin-resultados" id="vacio">No se encontraron resultados</div></div>
+<div class="chat" id="panel"><div class="vacio" id="inicio"><h2 id="txtInicio">Selecciona un juego de la lista para ver su información</h2></div><div class="detalle" id="info"><div class="top"><b id="t" style="font-size:1.15rem"></b><button class="btn" onclick="cerrar()">✕ Cerrar</button></div><div class="mensajes"><div class="burbuja"><b id="lbl1">📖 ¿De qué trata?</b><span id="d"></span></div><div class="burbuja"><b id="lbl2">🏢 Desarrollador</b><span id="c"></span></div><div class="burbuja"><b id="lbl3">🕹️ Plataformas</b><span id="p"></span></div><div class="burbuja"><b id="lbl4">🌐 Sitio Oficial</b><a id="u" href="#" target="_blank" class="btn-oficial">Abrir enlace ↗</a></div></div></div></div>
 <script>
 const J=[
 ["🌴","Grand Theft Auto VI","Mundo abierto","Historia criminal de Lucia y Jason en Leonida y Vice City dentro del mundo abierto más detallado de Rockstar.","Rockstar Games","PS5, Xbox Series X|S","https://rockstargames.com"],
@@ -54,9 +54,58 @@ const J=[
 ["🫧","Fall Guys","Party Royale","Compite en circuitos de obstáculos coloridos contra decenas de jugadores hasta ganar la corona.","Mediatonic","PC, PlayStation, Xbox, Switch, Celulares","https://fallguys.com"],
 ["🐛","Lethal Company","Terror cooperativo","Explora lunas industriales abandonadas en equipo recolectando chatarra para cumplir la cuota sin morir.","Zeekerss","PC","https://itch.io"]
 ];
+const M=[
+["🐰","Bad Bunny","Urbano / Reggaetón","Uno de los artistas latinos más escuchados del mundo con éxitos como Tití Me Preguntó, Moscow Mule y Mónaco.","Rimas Entertainment","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["🔥","Feid (FERXXO)","Reggaetón / Urbano","Cantante y productor colombiano famoso por su estilo único y temas como Luna, Classy 101 y Normal.","Universal Music Latino","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["🌙","The Weeknd","Pop / R&B","Estrella canadiense reconocida por su sonido synth-pop y éxitos globales como Blinding Lights y Starboy.","XO / Republic Records","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["👑","Peso Pluma","Corridos Tumbados","Referente mundial de la música regional mexicana moderna con temas como Ella Baila Sola y Lady Gaga.","Double P Records","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["💜","BTS","K-Pop","Grupo surcoreano fenómeno mundial conocido por canciones como Dynamite, Butter y Boy With Luv.","HYBE / BigHit Music","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["🎸","Linkin Park","Rock Alternativo / Nu Metal","Banda icónica de rock con clásicos como In the End, Numb y su regreso con The Emptiness Machine.","Warner Records","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["⚡","Imagine Dragons","Pop Rock","Banda estadounidense famosa por himnos energéticos como Believer, Thunder y Bones.","Interscope Records","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["💃","Karol G","Urbano / Pop Latino","La Bichota del género urbano con éxitos mundiales como Provenza, TQG y Si Antes Te Hubiera Conocido.","Bichota Records / Interscope","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["🎧","Daft Punk","Electrónica / House","Dúo francés legendario de música electrónica creador de Get Lucky, One More Time y Harder, Better, Faster, Stronger.","Columbia Records","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["🎤","Eminem","Hip-Hop / Rap","Uno de los raperos más influyentes de la historia con clásicos como Lose Yourself, Without Me y Houdini.","Shady / Aftermath","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["🖤","Billie Eilish","Pop Alternativo","Cantautora ganadora de múltiples premios Grammy con éxitos como Bad Guy, Birds of a Feather y Lovely.","Darkroom / Interscope","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["💿","Travis Scott","Trap / Hip-Hop","Rapero y productor conocido por sus conciertos masivos y temas como SICKO MODE, FE!N y Goosebumps.","Cactus Jack / Epic","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["🎹","Coldplay","Pop Rock / Alternativo","Banda británica famosa por canciones emotivas y shows de luces con temas como Viva La Vida y Yellow.","Parlophone","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["💎","Rauw Alejandro","Reggaetón / R&B Latino","Artista puertorriqueño reconocido por su baile y éxitos como Todo De Ti, Lokera y Santa.","Sony Music Latin","Spotify, YouTube Music, Apple Music","https://spotify.com"],
+["🎮","Música Lo-Fi & Gaming Beats","Chill / Concentración","Playlists instrumentales relajantes ideales para estudiar, programar o jugar largas sesiones sin distracciones.","Varios Artistas","Spotify, YouTube Music","https://youtube.com"]
+];
+let modo='juegos';
 const L=document.getElementById('lista');
-J.forEach((g,i)=>{L.innerHTML+=`<div class="item" onclick="ver(this,${i})"><span class="icono">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></div>`;});
-function filtrar(){const txt=document.getElementById('q').value.toLowerCase();let v=0;document.querySelectorAll('.item').forEach(el=>{const ok=el.innerText.toLowerCase().includes(txt);el.style.display=ok?'flex':'none';if(ok)v++;});document.getElementById('vacio').style.display=v?'none':'block';}
-function ver(el,i){document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));el.classList.add('activo');const g=J[i];document.getElementById('t').innerText=g[0]+' '+g[1];document.getElementById('d').innerText=g[3];document.getElementById('c').innerText=g[4];document.getElementById('p').innerText=g[5];document.getElementById('u').href=g[6];document.getElementById('inicio').style.display='none';document.getElementById('info').style.display='flex';document.getElementById('panel').classList.add('abierto');}
-function cerrar(){document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));document.getElementById('info').style.display='none';document.getElementById('inicio').style.display='flex';document.getElementById('panel').classList.remove('abierto');}
+function render(){
+  L.innerHTML='';
+  const arr=modo==='juegos'?J:M;
+  arr.forEach((g,i)=>{L.innerHTML+=`<div class="item" onclick="ver(this,${i})"><span class="icono">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></div>`;});
+}
+function cambiarModo(m){
+  modo=m;
+  document.getElementById('tabJ').classList.toggle('activa',m==='juegos');
+  document.getElementById('tabM').classList.toggle('activa',m==='musica');
+  document.getElementById('logoTxt').innerText=m==='juegos'?'🎮 PapoiGames':'🎵 PapoiMusic';
+  document.getElementById('txtInicio').innerText=m==='juegos'?'Selecciona un juego de la lista para ver su información':'Selecciona un artista o género para ver su información';
+  document.getElementById('q').value='';
+  cerrar();render();
+}
+function filtrar(){
+  const txt=document.getElementById('q').value.toLowerCase();let v=0;
+  document.querySelectorAll('.item').forEach(el=>{const ok=el.innerText.toLowerCase().includes(txt);el.style.display=ok?'flex':'none';if(ok)v++;});
+  document.getElementById('vacio').style.display=v?'none':'block';
+}
+function ver(el,i){
+  document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));el.classList.add('activo');
+  const g=(modo==='juegos'?J:M)[i];
+  document.getElementById('t').innerText=g[0]+' '+g[1];
+  document.getElementById('lbl1').innerText=modo==='juegos'?'📖 ¿De qué trata?':'🎵 Estilo y Éxitos';
+  document.getElementById('lbl2').innerText=modo==='juegos'?'🏢 Desarrollador':'💿 Sello / Disquera';
+  document.getElementById('lbl3').innerText=modo==='juegos'?'🕹️ Plataformas':'🎧 Dónde escuchar';
+  document.getElementById('lbl4').innerText=modo==='juegos'?'🌐 Sitio Oficial':'▶️ Escuchar ahora';
+  document.getElementById('d').innerText=g[3];document.getElementById('c').innerText=g[4];document.getElementById('p').innerText=g[5];document.getElementById('u').href=g[6];
+  document.getElementById('inicio').style.display='none';document.getElementById('info').style.display='flex';document.getElementById('panel').classList.add('abierto');
+}
+function cerrar(){
+  document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));
+  document.getElementById('info').style.display='none';document.getElementById('inicio').style.display='flex';document.getElementById('panel').classList.remove('abierto');
+}
+render();
 </script></body></html>
