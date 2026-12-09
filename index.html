@@ -1,230 +1,81 @@
- { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-background-color: #0b141a;
-color: #e9edef;
-height: 100vh;
-display: flex;
-overflow: hidden;
-}
-.lista-juegos {
-width: 350px;
-background-color: #111b21;
-border-right: 1px solid #222e35;
-display: flex;
-flex-direction: column;
-overflow-y: auto;
-}
-.encabezado-lista {
-background-color: #202c33;
-padding: 18px 20px;
-border-bottom: 1px solid #222e35;
-position: sticky;
-top: 0;
-}
-.encabezado-lista h1 { color: #38bdf8; font-size: 1.4rem; }
-.encabezado-lista p { color: #8696a0; font-size: 0.85rem; margin-top: 4px; }
-.item-juego {
-padding: 16px 20px;
-border-bottom: 1px solid #222e35;
-cursor: pointer;
-transition: background 0.2s;
-display: flex;
-align-items: center;
-gap: 15px;
-}
-.item-juego:hover, .item-juego.activo { background-color: #2a3942; }
-.icono-juego {
-width: 48px;
-height: 48px;
-background-color: #202c33;
-border: 2px solid #38bdf8;
-border-radius: 50%;
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 1.5rem;
-flex-shrink: 0;
-}
-.info-item h3 { font-size: 1.05rem; margin-bottom: 4px; color: #e9edef; }
-.info-item p { font-size: 0.85rem; color: #8696a0; }
-.vista-detalle {
-flex: 1;
-background-color: #0b141a;
-display: flex;
-flex-direction: column;
-}
-.pantalla-vacia {
-flex: 1;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-text-align: center;
-color: #8696a0;
-padding: 20px;
-}
-.pantalla-vacia h2 { color: #e9edef; margin-bottom: 10px; }
-.contenido-juego {
-display: none;
-flex-direction: column;
-height: 100%;
-}
-.barra-superior {
-background-color: #202c33;
-padding: 14px 25px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-border-bottom: 1px solid #222e35;
-}
-.perfil-barra { display: flex; align-items: center; gap: 12px; }
-.perfil-barra span { font-size: 1.5rem; }
-.perfil-barra strong { font-size: 1.15rem; display: block; }
-.perfil-barra small { color: #38bdf8; font-size: 0.8rem; }
-.btn-cerrar {
-background-color: #374151;
-color: white;
-border: none;
-padding: 8px 14px;
-border-radius: 6px;
-cursor: pointer;
-font-weight: bold;
-}
-.btn-cerrar:hover { background-color: #4b5563; }
-.cuerpo-chat {
-padding: 25px;
-flex: 1;
-overflow-y: auto;
-display: flex;
-flex-direction: column;
-gap: 15px;
-}
-.burbuja-info {
-background-color: #202c33;
-padding: 16px 20px;
-border-radius: 0 12px 12px 12px;
-max-width: 650px;
-border-left: 4px solid #38bdf8;
-}
-.burbuja-info h4 {
-color: #38bdf8;
-margin-bottom: 8px;
-font-size: 0.95rem;
-text-transform: uppercase;
-}
-.burbuja-info p { font-size: 1rem; line-height: 1.5; color: #d1d7db; }
-.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.etiqueta {
-background-color: #111b21;
-color: #38bdf8;
-padding: 5px 12px;
-border-radius: 15px;
-font-size: 0.85rem;
-border: 1px solid #2a3942;
-}
-@media (max-width: 700px) {
-.lista-juegos { width: 100%; }
-.vista-detalle { display: none; position: fixed; inset: 0; z-index: 10; }
-.vista-detalle.abierto { display: flex; }
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PapoiGames</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+  body { background: #0b141a; color: #e9edef; display: flex; height: 100vh; }
+  .lista { width: 320px; background: #111b21; border-right: 1px solid #222e35; overflow-y: auto; }
+  .header { background: #202c33; padding: 18px; color: #38bdf8; font-size: 1.3rem; font-weight: bold; }
+  .item { padding: 16px; border-bottom: 1px solid #222e35; cursor: pointer; display: flex; gap: 12px; align-items: center; }
+  .item:hover, .item.activo { background: #2a3942; }
+  .icono { font-size: 1.6rem; background: #202c33; padding: 8px; border-radius: 50%; }
+  .item p { color: #8696a0; font-size: 0.85rem; margin-top: 3px; }
+  .chat { flex: 1; display: flex; flex-direction: column; }
+  .vacio { flex: 1; display: flex; align-items: center; justify-content: center; color: #8696a0; text-align: center; padding: 20px; }
+  .detalle { display: none; flex-direction: column; height: 100%; }
+  .top { background: #202c33; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .btn { background: #374151; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+  .mensajes { padding: 25px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
+  .burbuja { background: #202c33; padding: 15px 18px; border-radius: 0 12px 12px 12px; max-width: 600px; border-left: 4px solid #38bdf8; line-height: 1.5; }
+  .burbuja b { color: #38bdf8; display: block; margin-bottom: 5px; }
+  @media (max-width: 700px) {
+    .lista { width: 100%; }
+    .chat { display: none; position: fixed; inset: 0; background: #0b141a; }
+    .chat.abierto { display: flex; }
+  }
+</style>
+</head>
+<body>
 
+<div class="lista">
+  <div class="header">🎮 PapoiGames</div>
+  <div class="item" onclick="ver(this, 'resident')"><span class="icono">🧟</span><div><b>Resident Evil</b><p>Terror y supervivencia</p></div></div>
+  <div class="item" onclick="ver(this, 'gta')"><span class="icono">🚔</span><div><b>GTA</b><p>Mundo abierto y acción</p></div></div>
+  <div class="item" onclick="ver(this, 'roblox')"><span class="icono">🟥</span><div><b>Roblox</b><p>Creación y multijugador</p></div></div>
+  <div class="item" onclick="ver(this, 'fortnite')"><span class="icono">🪂</span><div><b>Fortnite</b><p>Battle Royale</p></div></div>
+</div>
 
-🎮 PapoiGames
-Selecciona un juego para ver su ficha
-🧟
+<div class="chat" id="panel">
+  <div class="vacio" id="inicio"><h2>Selecciona un juego de la lista para ver su información</h2></div>
+  <div class="detalle" id="info">
+    <div class="top"><b id="titulo" style="font-size:1.2rem">Juego</b><button class="btn" onclick="cerrar()">✕ Cerrar</button></div>
+    <div class="mensajes">
+      <div class="burbuja"><b>📖 ¿De qué trata?</b><span id="desc"></span></div>
+      <div class="burbuja"><b>🏢 Desarrollador</b><span id="dev"></span></div>
+      <div class="burbuja"><b>🕹️ Plataformas</b><span id="plat"></span></div>
+    </div>
+  </div>
+</div>
 
-Resident Evil
-Terror y supervivencia • Capcom
-🚔
-
-GTA (Grand Theft Auto)
-Mundo abierto y acción • Rockstar
-🟥
-
-Roblox
-Creación y multijugador • Roblox Corp.
-🪂
-
-Fortnite
-Battle Royale • Epic Games
-PapoiGames Web
-Haz clic en un juego de la izquierda para abrir su información.
-🎮
-
-Nombre del Juego
-En línea • Ficha técnica
-
-
-✕ Cerrar
-📖 ¿De qué trata?
-Descripción...
-🏢 Desarrollador y Género
-Datos...
-🕹️ Plataformas disponibles
-
-
-
-
-const juegos = {
-resident: {
-icono: '🧟',
-titulo: 'Resident Evil',
-subtitulo: 'Survival Horror • Saga clásica de Capcom',
-descripcion: 'Una de las sagas de terror más famosas del mundo. Te enfrentas a brotes virales, zombis y armas biológicas creadas por la corporación Umbrella mientras resuelves acertijos y gestionas munición limitada para sobrevivir.',
-extra: 'Desarrollado por Capcom. Género: Terror y supervivencia (Survival Horror) y acción en tercera o primera persona.',
-plataformas: ['PC', 'PlayStation', 'Xbox', 'Nintendo Switch']
-},
-gta: {
-icono: '🚔',
-titulo: 'Grand Theft Auto (GTA)',
-subtitulo: 'Acción y Mundo Abierto • Rockstar Games',
-descripcion: 'Explora enormes ciudades llenas de vida con total libertad. Puedes seguir misiones principales de historia criminal, conducir todo tipo de vehículos, explorar el mapa o jugar en línea con amigos en GTA Online.',
-extra: 'Desarrollado por Rockstar Games. Género: Acción, aventura y mundo abierto.',
-plataformas: ['PC', 'PlayStation 4 / 5', 'Xbox One / Series X|S']
-},
-roblox: {
-icono: '🟥',
-titulo: 'Roblox',
-subtitulo: 'Plataforma de Juegos • Multijugador masivo',
-descripcion: 'Una plataforma global donde millones de jugadores crean y comparten sus propios mundos y minijuegos. Desde carreras de obstáculos (Obbys) y simuladores hasta juegos de rol y disparos.',
-extra: 'Desarrollado por Roblox Corporation. Género: Sandbox, creación de juegos y multijugador en línea.',
-plataformas: ['PC', 'Celulares (Android / iOS)', 'Xbox', 'PlayStation']
-},
-fortnite: {
-icono: '🪂',
-titulo: 'Fortnite',
-subtitulo: 'Battle Royale y Creativo • Epic Games',
-descripcion: 'Salta desde el autobús de batalla a una isla junto a 100 jugadores y lucha por ser el último en pie. Incluye modos con construcción, Cero Construcción, LEGO Fortnite, carreras y mapas creados por la comunidad.',
-extra: 'Desarrollado por Epic Games. Género: Battle Royale, disparos en tercera persona y supervivencia.',
-plataformas: ['PC', 'PlayStation', 'Xbox', 'Nintendo Switch', 'Android']
-}
+<script>
+const datos = {
+  resident: { t: "🧟 Resident Evil", d: "Saga de terror y supervivencia donde enfrentas brotes virales, zombis y criaturas de la corporación Umbrella.", c: "Capcom", p: "PC, PlayStation, Xbox, Nintendo Switch" },
+  gta: { t: "🚔 Grand Theft Auto (GTA)", d: "Juego de acción en mundo abierto donde exploras ciudades gigantes, cumples misiones y juegas en línea.", c: "Rockstar Games", p: "PC, PlayStation, Xbox" },
+  roblox: { t: "🟥 Roblox", d: "Plataforma multijugador donde millones de usuarios crean y juegan sus propios mundos y minijuegos.", c: "Roblox Corporation", p: "PC, Celulares, Xbox, PlayStation" },
+  fortnite: { t: "🪂 Fortnite", d: "Battle Royale de 100 jugadores en una isla con modos de construcción, cero construcción y mapas creativos.", c: "Epic Games", p: "PC, PlayStation, Xbox, Switch, Android" }
 };
-function abrirJuego(elemento, clave) {
-const juego = juegos[clave];
-if (!juego) return;
-document.querySelectorAll('.item-juego').forEach(el => el.classList.remove('activo'));
-elemento.classList.add('activo');
-document.getElementById('iconoBarra').innerText = juego.icono;
-document.getElementById('tituloBarra').innerText = juego.titulo;
-document.getElementById('subtituloBarra').innerText = juego.subtitulo;
-document.getElementById('descripcionJuego').innerText = juego.descripcion;
-document.getElementById('datosExtra').innerText = juego.extra;
-const contenedorPlataformas = document.getElementById('listaPlataformas');
-contenedorPlataformas.innerHTML = '';
-juego.plataformas.forEach(plat => {
-const span = document.createElement('span');
-span.className = 'etiqueta';
-span.innerText = plat;
-contenedorPlataformas.appendChild(span);
-});
-document.getElementById('pantallaInicio').style.display = 'none';
-document.getElementById('detalleJuego').style.display = 'flex';
-document.getElementById('panelDerecho').classList.add('abierto');
+
+function ver(el, id) {
+  document.querySelectorAll('.item').forEach(i => i.classList.remove('activo'));
+  el.classList.add('activo');
+  document.getElementById('titulo').innerText = datos[id].t;
+  document.getElementById('desc').innerText = datos[id].d;
+  document.getElementById('dev').innerText = datos[id].c;
+  document.getElementById('plat').innerText = datos[id].p;
+  document.getElementById('inicio').style.display = 'none';
+  document.getElementById('info').style.display = 'flex';
+  document.getElementById('panel').classList.add('abierto');
 }
-function cerrarJuego() {
-document.querySelectorAll('.item-juego').forEach(el => el.classList.remove('activo'));
-document.getElementById('detalleJuego').style.display = 'none';
-document.getElementById('pantallaInicio').style.display = 'flex';
-document.getElementById('panelDerecho').classList.remove('abierto');
+
+function cerrar() {
+  document.querySelectorAll('.item').forEach(i => i.classList.remove('activo'));
+  document.getElementById('info').style.display = 'none';
+  document.getElementById('inicio').style.display = 'flex';
+  document.getElementById('panel').classList.remove('abierto');
 }
+</script>
+</body>
+</html>
