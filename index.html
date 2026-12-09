@@ -3,316 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Top 10 Juegos Populares</title>
+  <title>papoigames</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #38bdf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 2rem 1rem;
-    }
-
-    header {
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto 2rem;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      color: var(--accent);
-    }
-
-    p.subtitle {
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      justify-content: center;
-      margin-bottom: 2rem;
-    }
-
-    input[type="text"] {
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: var(--card);
-      color: var(--text);
-      width: 260px;
-      font-size: 1rem;
-    }
-
-    button.filter-btn {
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
-      border: none;
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-
-    button.filter-btn.active,
-    button.filter-btn:hover {
-      background: var(--accent);
-      color: #0f172a;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #334155;
-      transition: transform 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent);
-    }
-
-    .banner {
-      height: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      font-weight: bold;
-    }
-
-    .content {
-      padding: 1.25rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .tag {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      margin-bottom: 0.5rem;
-      width: fit-content;
-    }
-
-    .card h2 {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.4;
-      margin-bottom: 1rem;
-    }
-
-    .meta {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      border-top: 1px solid #334155;
-      padding-top: 0.75rem;
-      display: flex;
-      justify-content: space-between;
-    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+    body{background:#0f172a;color:#f8fafc;padding:1.5rem}
+    header{text-align:center;margin-bottom:1.5rem}
+    h1{color:#38bdf8;font-size:2.5rem}
+    .controls{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
+    input,button{padding:.6rem 1rem;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff}
+    button{cursor:pointer;font-weight:700}
+    button.active,button:hover{background:#38bdf8;color:#0f172a}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;max-width:1100px;margin:auto}
+    .card{background:#1e293b;border:1px solid #334155;border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}
+    .card:hover{transform:translateY(-4px);border-color:#38bdf8}
+    .banner{height:100px;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+    .info{padding:1rem}
+    .tag{background:#38bdf822;color:#38bdf8;padding:.2rem .5rem;border-radius:99px;font-size:.75rem;font-weight:700}
+    .info h2{margin:.4rem 0;font-size:1.2rem}
+    .info p{color:#94a3b8;font-size:.85rem;margin-bottom:.8rem}
+    .meta{display:flex;justify-content:space-between;font-size:.75rem;color:#cbd5e1;border-top:1px solid #334155;padding-top:.6rem}
+    #modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:1rem;z-index:10}
+    #modal.open{display:flex}
+    .box{background:#1e293b;border:1px solid #38bdf8;border-radius:14px;max-width:440px;width:100%;overflow:hidden}
+    .box-body{padding:1.2rem}
+    .details{background:#0f172a;padding:.8rem;border-radius:8px;margin:1rem 0;font-size:.85rem;line-height:1.6}
+    .actions{display:flex;gap:.5rem;justify-content:flex-end}
+    .actions a{background:#38bdf8;color:#0f172a;text-decoration:none;padding:.6rem 1rem;border-radius:8px;font-weight:700}
   </style>
 </head>
 <body>
-
   <header>
-    <h1>🎮 Catálogo de Juegos Populares</h1>
-    <p class="subtitle">Explora los 10 títulos más jugados y mejor valorados</p>
-
+    <h1>🎮 papoigames</h1>
+    <p style="color:#94a3b8">Haz clic en cualquier juego para ver detalles y enlace</p>
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="Buscar juego...">
-      <button class="filter-btn active" data-category="Todos">Todos</button>
-      <button class="filter-btn" data-category="Acción">Acción</button>
-      <button class="filter-btn" data-category="Shooter">Shooter</button>
-      <button class="filter-btn" data-category="RPG">RPG</button>
-      <button class="filter-btn" data-category="Sandbox">Sandbox</button>
+      <input id="q" placeholder="Buscar juego...">
+      <button class="active" data-c="Todos">Todos</button>
+      <button data-c="Acción">Acción</button>
+      <button data-c="Shooter">Shooter</button>
+      <button data-c="RPG">RPG</button>
+      <button data-c="Sandbox">Sandbox</button>
     </div>
   </header>
 
-  <main class="grid" id="gamesGrid"></main>
+  <main class="grid" id="grid"></main>
+
+  <div id="modal">
+    <div class="box">
+      <div class="banner" id="mBan"></div>
+      <div class="box-body">
+        <span class="tag" id="mCat"></span>
+        <h2 id="mTit" style="margin:.4rem 0"></h2>
+        <p id="mDes" style="color:#cbd5e1;font-size:.9rem"></p>
+        <div class="details" id="mDet"></div>
+        <div class="actions">
+          <button id="mCls">Cerrar</button>
+          <a id="mUrl" href="#" target="_blank" rel="noopener">Sitio oficial</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const juegos = [
-      {
-        titulo: "Minecraft",
-        categoria: "Sandbox",
-        icono: "⛏️",
-        color: "linear-gradient(135deg, #16a34a, #15803d)",
-        descripcion: "Construye, explora y sobrevive en mundos generados por bloques sin límites.",
-        plataformas: "PC, Consolas, Móvil",
-        anio: 2011
-      },
-      {
-        titulo: "Grand Theft Auto V",
-        categoria: "Acción",
-        icono: "🚗",
-        color: "linear-gradient(135deg, #ea580c, #9a3412)",
-        descripcion: "Aventura de mundo abierto en Los Santos con modo historia y multijugador masivo.",
-        plataformas: "PC, PlayStation, Xbox",
-        anio: 2013
-      },
-      {
-        titulo: "Fortnite",
-        categoria: "Shooter",
-        icono: "🪂",
-        color: "linear-gradient(135deg, #2563eb, #7c3aed)",
-        descripcion: "Battle Royale frenético con construcción, eventos en vivo y modos creativos.",
-        plataformas: "Multiplataforma",
-        anio: 2017
-      },
-      {
-        titulo: "Valorant",
-        categoria: "Shooter",
-        icono: "🎯",
-        color: "linear-gradient(135deg, #e11d48, #881337)",
-        descripcion: "Shooter táctico 5v5 donde la puntería precisa se combina con habilidades únicas.",
-        plataformas: "PC, PS5, Xbox Series",
-        anio: 2020
-      },
-      {
-        titulo: "League of Legends",
-        categoria: "RPG",
-        icono: "⚔️",
-        color: "linear-gradient(135deg, #0284c7, #1e3a8a)",
-        descripcion: "MOBA competitivo por equipos con más de 160 campeones para dominar.",
-        plataformas: "PC, Mac",
-        anio: 2009
-      },
-      {
-        titulo: "Elden Ring",
-        categoria: "RPG",
-        icono: "💍",
-        color: "linear-gradient(135deg, #ca8a04, #713f12)",
-        descripcion: "RPG de acción y fantasía oscura en un vasto mundo abierto lleno de desafíos.",
-        plataformas: "PC, PlayStation, Xbox",
-        anio: 2022
-      },
-      {
-        titulo: "Counter-Strike 2",
-        categoria: "Shooter",
-        icono: "💣",
-        color: "linear-gradient(135deg, #d97706, #451a03)",
-        descripcion: "El referente de los shooters competitivos tácticos por rondas.",
-        plataformas: "PC",
-        anio: 2023
-      },
-      {
-        titulo: "Roblox",
-        categoria: "Sandbox",
-        icono: "🧱",
-        color: "linear-gradient(135deg, #dc2626, #475569)",
-        descripcion: "Plataforma global con millones de experiencias y minijuegos creados por usuarios.",
-        plataformas: "Multiplataforma",
-        anio: 2006
-      },
-      {
-        titulo: "Red Dead Redemption 2",
-        categoria: "Acción",
-        icono: "🤠",
-        color: "linear-gradient(135deg, #b91c1c, #1c1917)",
-        descripcion: "Historia épica de forajidos en el corazón del viejo oeste americano.",
-        plataformas: "PC, PlayStation, Xbox",
-        anio: 2018
-      },
-      {
-        titulo: "Cyberpunk 2077",
-        categoria: "RPG",
-        icono: "🦾",
-        color: "linear-gradient(135deg, #eab308, #06b6d4)",
-        descripcion: "RPG futurista en primera persona ambientado en la megaciudad de Night City.",
-        plataformas: "PC, PlayStation, Xbox",
-        anio: 2020
-      }
+    const J=[
+      ["Brawl Stars","Acción","⭐","#facc15,#ea580c","Batallas multijugador 3v3 y Supervivencia con decenas de Brawlers.","iOS, Android",2018,"Multijugador 3v3","https://supercell.com"],
+      ["Minecraft","Sandbox","⛏️","#16a34a,#15803d","Construye, explora y sobrevive en mundos de bloques sin límites.","PC, Consolas, Móvil",2011,"Un jugador / Multi","https://minecraft.net"],
+      ["GTA V","Acción","🚗","#ea580c,#9a3412","Aventura de mundo abierto en Los Santos con modo historia y online.","PC, PS, Xbox",2013,"Historia / Online","https://rockstargames.com"],
+      ["Fortnite","Shooter","🪂","#2563eb,#7c3aed","Battle Royale frenético con construcción y modos creativos.","Multiplataforma",2017,"Battle Royale","https://fortnite.com"],
+      ["Valorant","Shooter","🎯","#e11d48,#881337","Shooter táctico 5v5 con puntería precisa y habilidades únicas.","PC, PS5, Xbox",2020,"Competitivo 5v5","https://playvalorant.com"],
+      ["League of Legends","RPG","⚔️","#0284c7,#1e3a8a","MOBA competitivo por equipos con más de 160 campeones.","PC, Mac",2009,"MOBA 5v5","https://leagueoflegends.com"],
+      ["Elden Ring","RPG","💍","#ca8a04,#713f12","RPG de fantasía oscura en un vasto mundo abierto lleno de desafíos.","PC, PS, Xbox",2022,"Historia / Coop","https://bandainamcoent.eu"],
+      ["Counter-Strike 2","Shooter","💣","#d97706,#451a03","Referente de los shooters competitivos tácticos por rondas.","PC",2023,"Táctico 5v5","https://counter-strike.net"],
+      ["Roblox","Sandbox","🧱","#dc2626,#475569","Plataforma con millones de experiencias creadas por usuarios.","Multiplataforma",2006,"Multijugador","https://roblox.com"],
+      ["Red Dead Redemption 2","Acción","🤠","#b91c1c,#1c1917","Historia épica de forajidos en el viejo oeste americano.","PC, PS, Xbox",2018,"Historia / Online","https://rockstargames.com"],
+      ["Cyberpunk 2077","RPG","🦾","#eab308,#06b6d4","RPG futurista en primera persona en la ciudad de Night City.","PC, PS, Xbox",2020,"Un jugador","https://cyberpunk.net"]
     ];
-
-    const grid = document.getElementById("gamesGrid");
-    const searchInput = document.getElementById("searchInput");
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    let categoriaActual = "Todos";
-
-    function renderJuegos() {
-      const texto = searchInput.value.toLowerCase();
-      grid.innerHTML = "";
-
-      const filtrados = juegos.filter(juego => {
-        const coincideCategoria = categoriaActual === "Todos" || juego.categoria === categoriaActual;
-        const coincideTexto = juego.titulo.toLowerCase().includes(texto) ||
-                              juego.descripcion.toLowerCase().includes(texto);
-        return coincideCategoria && coincideTexto;
-      });
-
-      filtrados.forEach(juego => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="banner" style="background: ${juego.color}">${juego.icono}</div>
-          <div class="content">
-            <div>
-              <span class="tag">${juego.categoria}</span>
-              <h2>${juego.titulo}</h2>
-              <p>${juego.descripcion}</p>
-            </div>
-            <div class="meta">
-              <span>${juego.plataformas}</span>
-              <span>${juego.anio}</span>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
+    let cat="Todos";
+    const $=id=>document.getElementById(id);
+    function render(){
+      const t=$("q").value.toLowerCase();
+      $("grid").innerHTML="";
+      J.filter(j=>(cat==="Todos"||j[1]===cat)&&(j[0].toLowerCase().includes(t)||j[4].toLowerCase().includes(t))).forEach(j=>{
+        const d=document.createElement("div");
+        d.className="card";
+        d.innerHTML=`<div class="banner" style="background:linear-gradient(135deg,${j[3]})">${j[2]}</div><div class="info"><span class="tag">${j[1]}</span><h2>${j[0]}</h2><p>${j[4]}</p><div class="meta"><span>${j[5]}</span><span style="color:#38bdf8">Abrir →</span></div></div>`;
+        d.onclick=()=>{
+          $("mBan").style.background=`linear-gradient(135deg,${j[3]})`;
+          $("mBan").textContent=j[2];$("mCat").textContent=j[1];$("mTit").textContent=j[0];$("mDes").textContent=j[4];
+          $("mDet").innerHTML=`<b>Plataformas:</b> ${j[5]}<br><b>Año:</b> ${j[6]}<br><b>Modo:</b> ${j[7]}`;
+          $("mUrl").href=j[8];$("modal").classList.add("open");
+        };
+        $("grid").appendChild(d);
       });
     }
-
-    searchInput.addEventListener("input", renderJuegos);
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        categoriaActual = btn.dataset.category;
-        renderJuegos();
-      });
+    $("q").oninput=render;
+    $("mCls").onclick=()=>$("modal").classList.remove("open");
+    $("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("open")};
+    document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll("button[data-c]").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");cat=b.dataset.c;render();
     });
-
-    renderJuegos();
+    render();
   </script>
 </body>
 </html>
