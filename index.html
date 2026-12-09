@@ -7,12 +7,17 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
   body { background: #0b141a; color: #e9edef; display: flex; height: 100vh; }
-  .lista { width: 320px; background: #111b21; border-right: 1px solid #222e35; overflow-y: auto; }
+  .lista { width: 320px; background: #111b21; border-right: 1px solid #222e35; display: flex; flex-direction: column; }
   .header { background: #202c33; padding: 18px; color: #38bdf8; font-size: 1.3rem; font-weight: bold; }
+  .buscador-caja { padding: 10px 14px; background: #111b21; border-bottom: 1px solid #222e35; }
+  .buscador { width: 100%; padding: 10px 14px; border-radius: 8px; border: none; background: #202c33; color: #e9edef; font-size: 0.95rem; outline: none; }
+  .buscador::placeholder { color: #8696a0; }
+  .items-contenedor { flex: 1; overflow-y: auto; }
   .item { padding: 16px; border-bottom: 1px solid #222e35; cursor: pointer; display: flex; gap: 12px; align-items: center; }
   .item:hover, .item.activo { background: #2a3942; }
   .icono { font-size: 1.6rem; background: #202c33; padding: 8px; border-radius: 50%; }
   .item p { color: #8696a0; font-size: 0.85rem; margin-top: 3px; }
+  .sin-resultados { display: none; text-align: center; color: #8696a0; padding: 25px; font-size: 0.95rem; }
   .chat { flex: 1; display: flex; flex-direction: column; }
   .vacio { flex: 1; display: flex; align-items: center; justify-content: center; color: #8696a0; text-align: center; padding: 20px; }
   .detalle { display: none; flex-direction: column; height: 100%; }
@@ -32,11 +37,17 @@
 
 <div class="lista">
   <div class="header">🎮 PapoiGames</div>
-  <div class="item" onclick="ver(this, 'resident')"><span class="icono">🧟</span><div><b>Resident Evil</b><p>Terror y supervivencia</p></div></div>
-  <div class="item" onclick="ver(this, 'gta')"><span class="icono">🚔</span><div><b>GTA</b><p>Mundo abierto y acción</p></div></div>
-  <div class="item" onclick="ver(this, 'roblox')"><span class="icono">🟥</span><div><b>Roblox</b><p>Creación y multijugador</p></div></div>
-  <div class="item" onclick="ver(this, 'fortnite')"><span class="icono">🪂</span><div><b>Fortnite</b><p>Battle Royale</p></div></div>
-  <div class="item" onclick="ver(this, 'minecraft')"><span class="icono">⛏️</span><div><b>Minecraft</b><p>Construcción y supervivencia</p></div></div>
+  <div class="buscador-caja">
+    <input type="text" class="buscador" id="inputBuscar" placeholder="🔍 Buscar juego..." onkeyup="filtrar()">
+  </div>
+  <div class="items-contenedor" id="listaItems">
+    <div class="item" onclick="ver(this, 'resident')"><span class="icono">🧟</span><div><b>Resident Evil</b><p>Terror y supervivencia</p></div></div>
+    <div class="item" onclick="ver(this, 'gta')"><span class="icono">🚔</span><div><b>GTA</b><p>Mundo abierto y acción</p></div></div>
+    <div class="item" onclick="ver(this, 'roblox')"><span class="icono">🟥</span><div><b>Roblox</b><p>Creación y multijugador</p></div></div>
+    <div class="item" onclick="ver(this, 'fortnite')"><span class="icono">🪂</span><div><b>Fortnite</b><p>Battle Royale</p></div></div>
+    <div class="item" onclick="ver(this, 'minecraft')"><span class="icono">⛏️</span><div><b>Minecraft</b><p>Construcción y supervivencia</p></div></div>
+    <div class="sin-resultados" id="vacioBusqueda">No se encontró ese juego</div>
+  </div>
 </div>
 
 <div class="chat" id="panel">
@@ -59,6 +70,24 @@ const datos = {
   fortnite: { t: "🪂 Fortnite", d: "Battle Royale de 100 jugadores en una isla con modos de construcción, cero construcción y mapas creativos.", c: "Epic Games", p: "PC, PlayStation, Xbox, Switch, Android" },
   minecraft: { t: "⛏️ Minecraft", d: "Juego de construcción y aventuras con bloques en mundos infinitos generados al azar.", c: "Mojang Studios", p: "PC, PlayStation, Xbox, Switch, Celulares" }
 };
+
+function filtrar() {
+  const texto = document.getElementById('inputBuscar').value.toLowerCase();
+  const items = document.querySelectorAll('.item');
+  let visibles = 0;
+
+  items.forEach(item => {
+    const contenido = item.innerText.toLowerCase();
+    if (contenido.includes(texto)) {
+      item.style.display = 'flex';
+      visibles++;
+    } else {
+      item.style.display = 'none';
+    }
+  });
+
+  document.getElementById('vacioBusqueda').style.display = visibles === 0 ? 'block' : 'none';
+}
 
 function ver(el, id) {
   document.querySelectorAll('.item').forEach(i => i.classList.remove('activo'));
