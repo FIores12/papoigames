@@ -1,108 +1,121 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>papoigames</title>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-    body{background:#0f172a;color:#f8fafc;padding:1.5rem}
-    header{text-align:center;margin-bottom:1.5rem}
-    h1{color:#38bdf8;font-size:2.5rem}
-    .controls{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
-    input,button{padding:.6rem 1rem;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff}
-    button{cursor:pointer;font-weight:700}
-    button.active,button:hover{background:#38bdf8;color:#0f172a}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;max-width:1100px;margin:auto}
-    .card{background:#1e293b;border:1px solid #334155;border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}
-    .card:hover{transform:translateY(-4px);border-color:#38bdf8}
-    .banner{height:100px;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
-    .info{padding:1rem}
-    .tag{background:#38bdf822;color:#38bdf8;padding:.2rem .5rem;border-radius:99px;font-size:.75rem;font-weight:700}
-    .info h2{margin:.4rem 0;font-size:1.2rem}
-    .info p{color:#94a3b8;font-size:.85rem;margin-bottom:.8rem}
-    .meta{display:flex;justify-content:space-between;font-size:.75rem;color:#cbd5e1;border-top:1px solid #334155;padding-top:.6rem}
-    #modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:1rem;z-index:10}
-    #modal.open{display:flex}
-    .box{background:#1e293b;border:1px solid #38bdf8;border-radius:14px;max-width:440px;width:100%;overflow:hidden}
-    .box-body{padding:1.2rem}
-    .details{background:#0f172a;padding:.8rem;border-radius:8px;margin:1rem 0;font-size:.85rem;line-height:1.6}
-    .actions{display:flex;gap:.5rem;justify-content:flex-end}
-    .actions a{background:#38bdf8;color:#0f172a;text-decoration:none;padding:.6rem 1rem;border-radius:8px;font-weight:700}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PapoiGames</title>
+<meta name="description" content="PapoiGames: catálogo de videojuegos con información, sinopsis y plataformas.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+  body { background: #0b141a; color: #e9edef; display: flex; height: 100vh; }
+  .lista { width: 320px; background: #111b21; border-right: 1px solid #222e35; display: flex; flex-direction: column; }
+  .header { background: #202c33; padding: 18px; color: #38bdf8; font-size: 1.3rem; font-weight: bold; }
+  .buscador-caja { padding: 10px 14px; background: #111b21; border-bottom: 1px solid #222e35; }
+  .buscador { width: 100%; padding: 10px 14px; border-radius: 8px; border: none; background: #202c33; color: #e9edef; font-size: 0.95rem; outline: none; }
+  .buscador::placeholder { color: #8696a0; }
+  .items-contenedor { flex: 1; overflow-y: auto; }
+  .item { padding: 16px; border-bottom: 1px solid #222e35; cursor: pointer; display: flex; gap: 12px; align-items: center; }
+  .item:hover, .item.activo { background: #2a3942; }
+  .icono { font-size: 1.6rem; background: #202c33; padding: 8px; border-radius: 50%; }
+  .item p { color: #8696a0; font-size: 0.85rem; margin-top: 3px; }
+  .sin-resultados { display: none; text-align: center; color: #8696a0; padding: 25px; font-size: 0.95rem; }
+  .chat { flex: 1; display: flex; flex-direction: column; }
+  .vacio { flex: 1; display: flex; align-items: center; justify-content: center; color: #8696a0; text-align: center; padding: 20px; }
+  .detalle { display: none; flex-direction: column; height: 100%; }
+  .top { background: #202c33; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .btn { background: #374151; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+  .mensajes { padding: 25px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
+  .burbuja { background: #202c33; padding: 15px 18px; border-radius: 0 12px 12px 12px; max-width: 600px; border-left: 4px solid #38bdf8; line-height: 1.5; }
+  .burbuja b { color: #38bdf8; display: block; margin-bottom: 5px; }
+  @media (max-width: 700px) {
+    .lista { width: 100%; }
+    .chat { display: none; position: fixed; inset: 0; background: #0b141a; }
+    .chat.abierto { display: flex; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <h1>🎮 papoigames</h1>
-    <p style="color:#94a3b8">Haz clic en cualquier juego para ver detalles y enlace</p>
-    <div class="controls">
-      <input id="q" placeholder="Buscar juego...">
-      <button class="active" data-c="Todos">Todos</button>
-      <button data-c="Acción">Acción</button>
-      <button data-c="Shooter">Shooter</button>
-      <button data-c="RPG">RPG</button>
-      <button data-c="Sandbox">Sandbox</button>
-    </div>
-  </header>
 
-  <main class="grid" id="grid"></main>
+<div class="lista">
+  <div class="header">🎮 PapoiGames</div>
+  <div class="buscador-caja">
+    <input type="text" class="buscador" id="inputBuscar" placeholder="🔍 Buscar juego..." onkeyup="filtrar()">
+  </div>
+  <div class="items-contenedor" id="listaItems">
+    <div class="item" onclick="ver(this, 'resident')"><span class="icono">🧟</span><div><b>Resident Evil</b><p>Terror y supervivencia</p></div></div>
+    <div class="item" onclick="ver(this, 'gta')"><span class="icono">🚔</span><div><b>GTA</b><p>Mundo abierto y acción</p></div></div>
+    <div class="item" onclick="ver(this, 'roblox')"><span class="icono">🟥</span><div><b>Roblox</b><p>Creación y multijugador</p></div></div>
+    <div class="item" onclick="ver(this, 'fortnite')"><span class="icono">🪂</span><div><b>Fortnite</b><p>Battle Royale</p></div></div>
+    <div class="item" onclick="ver(this, 'minecraft')"><span class="icono">⛏️</span><div><b>Minecraft</b><p>Construcción y supervivencia</p></div></div>
+    <div class="item" onclick="ver(this, 'clash')"><span class="icono">👑</span><div><b>Clash Royale</b><p>Estrategia y cartas</p></div></div>
+    <div class="item" onclick="ver(this, 'brawl')"><span class="icono">⭐</span><div><b>Brawl Stars</b><p>Acción multijugador</p></div></div>
+    <div class="item" onclick="ver(this, 'pou')"><span class="icono">🥔</span><div><b>Pou</b><p>Mascota virtual</p></div></div>
+    <div class="item" onclick="ver(this, 'furrylove')"><span class="icono">🐾</span><div><b>Furry Love</b><p>Novela visual y puzles</p></div></div>
+    <div class="sin-resultados" id="vacioBusqueda">No se encontró ese juego</div>
+  </div>
+</div>
 
-  <div id="modal">
-    <div class="box">
-      <div class="banner" id="mBan"></div>
-      <div class="box-body">
-        <span class="tag" id="mCat"></span>
-        <h2 id="mTit" style="margin:.4rem 0"></h2>
-        <p id="mDes" style="color:#cbd5e1;font-size:.9rem"></p>
-        <div class="details" id="mDet"></div>
-        <div class="actions">
-          <button id="mCls">Cerrar</button>
-          <a id="mUrl" href="#" target="_blank" rel="noopener">Sitio oficial</a>
-        </div>
-      </div>
+<div class="chat" id="panel">
+  <div class="vacio" id="inicio"><h2>Selecciona un juego de la lista para ver su información</h2></div>
+  <div class="detalle" id="info">
+    <div class="top"><b id="titulo" style="font-size:1.2rem">Juego</b><button class="btn" onclick="cerrar()">✕ Cerrar</button></div>
+    <div class="mensajes">
+      <div class="burbuja"><b>📖 ¿De qué trata?</b><span id="desc"></span></div>
+      <div class="burbuja"><b>🏢 Desarrollador</b><span id="dev"></span></div>
+      <div class="burbuja"><b>🕹️ Plataformas</b><span id="plat"></span></div>
     </div>
   </div>
+</div>
 
-  <script>
-    const J=[
-      ["Brawl Stars","Acción","⭐","#facc15,#ea580c","Batallas multijugador 3v3 y Supervivencia con decenas de Brawlers.","iOS, Android",2018,"Multijugador 3v3","https://supercell.com"],
-      ["Minecraft","Sandbox","⛏️","#16a34a,#15803d","Construye, explora y sobrevive en mundos de bloques sin límites.","PC, Consolas, Móvil",2011,"Un jugador / Multi","https://minecraft.net"],
-      ["GTA V","Acción","🚗","#ea580c,#9a3412","Aventura de mundo abierto en Los Santos con modo historia y online.","PC, PS, Xbox",2013,"Historia / Online","https://rockstargames.com"],
-      ["Fortnite","Shooter","🪂","#2563eb,#7c3aed","Battle Royale frenético con construcción y modos creativos.","Multiplataforma",2017,"Battle Royale","https://fortnite.com"],
-      ["Valorant","Shooter","🎯","#e11d48,#881337","Shooter táctico 5v5 con puntería precisa y habilidades únicas.","PC, PS5, Xbox",2020,"Competitivo 5v5","https://playvalorant.com"],
-      ["League of Legends","RPG","⚔️","#0284c7,#1e3a8a","MOBA competitivo por equipos con más de 160 campeones.","PC, Mac",2009,"MOBA 5v5","https://leagueoflegends.com"],
-      ["Elden Ring","RPG","💍","#ca8a04,#713f12","RPG de fantasía oscura en un vasto mundo abierto lleno de desafíos.","PC, PS, Xbox",2022,"Historia / Coop","https://bandainamcoent.eu"],
-      ["Counter-Strike 2","Shooter","💣","#d97706,#451a03","Referente de los shooters competitivos tácticos por rondas.","PC",2023,"Táctico 5v5","https://counter-strike.net"],
-      ["Roblox","Sandbox","🧱","#dc2626,#475569","Plataforma con millones de experiencias creadas por usuarios.","Multiplataforma",2006,"Multijugador","https://roblox.com"],
-      ["Red Dead Redemption 2","Acción","🤠","#b91c1c,#1c1917","Historia épica de forajidos en el viejo oeste americano.","PC, PS, Xbox",2018,"Historia / Online","https://rockstargames.com"],
-      ["Cyberpunk 2077","RPG","🦾","#eab308,#06b6d4","RPG futurista en primera persona en la ciudad de Night City.","PC, PS, Xbox",2020,"Un jugador","https://cyberpunk.net"]
-    ];
-    let cat="Todos";
-    const $=id=>document.getElementById(id);
-    function render(){
-      const t=$("q").value.toLowerCase();
-      $("grid").innerHTML="";
-      J.filter(j=>(cat==="Todos"||j[1]===cat)&&(j[0].toLowerCase().includes(t)||j[4].toLowerCase().includes(t))).forEach(j=>{
-        const d=document.createElement("div");
-        d.className="card";
-        d.innerHTML=`<div class="banner" style="background:linear-gradient(135deg,${j[3]})">${j[2]}</div><div class="info"><span class="tag">${j[1]}</span><h2>${j[0]}</h2><p>${j[4]}</p><div class="meta"><span>${j[5]}</span><span style="color:#38bdf8">Abrir →</span></div></div>`;
-        d.onclick=()=>{
-          $("mBan").style.background=`linear-gradient(135deg,${j[3]})`;
-          $("mBan").textContent=j[2];$("mCat").textContent=j[1];$("mTit").textContent=j[0];$("mDes").textContent=j[4];
-          $("mDet").innerHTML=`<b>Plataformas:</b> ${j[5]}<br><b>Año:</b> ${j[6]}<br><b>Modo:</b> ${j[7]}`;
-          $("mUrl").href=j[8];$("modal").classList.add("open");
-        };
-        $("grid").appendChild(d);
-      });
+<script>
+const datos = {
+  resident: { t: "🧟 Resident Evil", d: "Saga de terror y supervivencia donde enfrentas brotes virales, zombis y criaturas de la corporación Umbrella.", c: "Capcom", p: "PC, PlayStation, Xbox, Nintendo Switch" },
+  gta: { t: "🚔 Grand Theft Auto (GTA)", d: "Juego de acción en mundo abierto donde exploras ciudades gigantes, cumples misiones y juegas en línea.", c: "Rockstar Games", p: "PC, PlayStation, Xbox" },
+  roblox: { t: "🟥 Roblox", d: "Plataforma multijugador donde millones de usuarios crean y juegan sus propios mundos y minijuegos.", c: "Roblox Corporation", p: "PC, Celulares, Xbox, PlayStation" },
+  fortnite: { t: "🪂 Fortnite", d: "Battle Royale de 100 jugadores en una isla con modos de construcción, cero construcción y mapas creativos.", c: "Epic Games", p: "PC, PlayStation, Xbox, Switch, Android" },
+  minecraft: { t: "⛏️ Minecraft", d: "Juego de construcción y aventuras con bloques en mundos infinitos generados al azar.", c: "Mojang Studios", p: "PC, PlayStation, Xbox, Switch, Celulares" },
+  clash: { t: "👑 Clash Royale", d: "Juego de estrategia en tiempo real donde armas mazos de cartas con tropas y hechizos para destruir las torres del rival.", c: "Supercell", p: "Celulares (Android / iOS)" },
+  brawl: { t: "⭐ Brawl Stars", d: "Juego de disparos y acción rápida 3 contra 3 con distintos modos de batalla y personajes desbloqueables llamados Brawlers.", c: "Supercell", p: "Celulares (Android / iOS)" },
+  pou: { t: "🥔 Pou", d: "Juego clásico de mascota virtual donde debes alimentar, limpiar, vestir y jugar minijuegos con tu propio Pou para verlo crecer.", c: "Zakeh", p: "Celulares (Android / iOS)" },
+  furrylove: { t: "🐾 Furry Love", d: "Juego casual de puzles deslizantes y novela visual indie con temática de personajes antropomórficos.", c: "Furry Dreams Lab", p: "PC (Steam)" }
+};
+
+function filtrar() {
+  const texto = document.getElementById('inputBuscar').value.toLowerCase();
+  const items = document.querySelectorAll('.item');
+  let visibles = 0;
+
+  items.forEach(item => {
+    const contenido = item.innerText.toLowerCase();
+    if (contenido.includes(texto)) {
+      item.style.display = 'flex';
+      visibles++;
+    } else {
+      item.style.display = 'none';
     }
-    $("q").oninput=render;
-    $("mCls").onclick=()=>$("modal").classList.remove("open");
-    $("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("open")};
-    document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>{
-      document.querySelectorAll("button[data-c]").forEach(x=>x.classList.remove("active"));
-      b.classList.add("active");cat=b.dataset.c;render();
-    });
-    render();
-  </script>
+  });
+
+  document.getElementById('vacioBusqueda').style.display = visibles === 0 ? 'block' : 'none';
+}
+
+function ver(el, id) {
+  document.querySelectorAll('.item').forEach(i => i.classList.remove('activo'));
+  el.classList.add('activo');
+  document.getElementById('titulo').innerText = datos[id].t;
+  document.getElementById('desc').innerText = datos[id].d;
+  document.getElementById('dev').innerText = datos[id].c;
+  document.getElementById('plat').innerText = datos[id].p;
+  document.getElementById('inicio').style.display = 'none';
+  document.getElementById('info').style.display = 'flex';
+  document.getElementById('panel').classList.add('abierto');
+}
+
+function cerrar() {
+  document.querySelectorAll('.item').forEach(i => i.classList.remove('activo'));
+  document.getElementById('info').style.display = 'none';
+  document.getElementById('inicio').style.display = 'flex';
+  document.getElementById('panel').classList.remove('abierto');
+}
+</script>
 </body>
 </html>
