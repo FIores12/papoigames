@@ -1,107 +1,62 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PapoiGames</title>
-<meta name="description" content="PapoiGames: catálogo de videojuegos con sinopsis, plataformas y enlaces oficiales.">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#0b141a;color:#e9edef;display:flex;height:100vh}
-.lista{width:320px;background:#111b21;border-right:1px solid #222e35;display:flex;flex-direction:column}
-.header{background:#202c33;padding:16px;color:#38bdf8;font-size:1.3rem;font-weight:bold}
-.buscador-caja{padding:10px;border-bottom:1px solid #222e35}
-.buscador{width:100%;padding:10px;border-radius:8px;border:none;background:#202c33;color:#e9edef;outline:none}
-.items-contenedor{flex:1;overflow-y:auto}
-.item{padding:14px;border-bottom:1px solid #222e35;cursor:pointer;display:flex;gap:12px;align-items:center}
-.item:hover,.item.activo{background:#2a3942}
-.icono{font-size:1.5rem;background:#202c33;padding:8px;border-radius:50%}
-.item p{color:#8696a0;font-size:.82rem;margin-top:2px}
-.sin-resultados{display:none;text-align:center;color:#8696a0;padding:20px}
-.chat{flex:1;display:flex;flex-direction:column}
-.vacio{flex:1;display:flex;align-items:center;justify-content:center;color:#8696a0;text-align:center;padding:20px}
-.detalle{display:none;flex-direction:column;height:100%}
-.top{background:#202c33;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
-.btn{background:#374151;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
-.mensajes{padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
-.burbuja{background:#202c33;padding:14px 16px;border-radius:0 12px 12px 12px;max-width:600px;border-left:4px solid #38bdf8;line-height:1.45}
-.burbuja b{color:#38bdf8;display:block;margin-bottom:4px}
-.btn-oficial{display:inline-block;margin-top:6px;background:#38bdf8;color:#0b141a;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:bold}
-@media(max-width:700px){.lista{width:100%}.chat{display:none;position:fixed;inset:0;background:#0b141a}.chat.abierto{display:flex}}
-</style>
-</head>
-<body>
-<div class="lista">
-  <div class="header">🎮 PapoiGames (19)</div>
-  <div class="buscador-caja"><input class="buscador" id="q" placeholder="🔍 Buscar juego..." onkeyup="filtrar()"></div>
-  <div class="items-contenedor" id="lista"></div>
-  <div class="sin-resultados" id="vacio">No se encontró ese juego</div>
-</div>
-<div class="chat" id="panel">
-  <div class="vacio" id="inicio"><h2>Selecciona un juego para ver su ficha</h2></div>
-  <div class="detalle" id="info">
-    <div class="top"><b id="t" style="font-size:1.2rem"></b><button class="btn" onclick="cerrar()">✕ Cerrar</button></div>
-    <div class="mensajes">
-      <div class="burbuja"><b>📖 ¿De qué trata?</b><span id="d"></span></div>
-      <div class="burbuja"><b>🏢 Desarrollador</b><span id="c"></span></div>
-      <div class="burbuja"><b>🕹️ Plataformas</b><span id="p"></span></div>
-      <div class="burbuja"><b>🌐 Sitio Oficial</b><a id="u" href="#" target="_blank" class="btn-oficial">Ir a la página oficial ↗</a></div>
-    </div>
-  </div>
-</div>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>PapoiGames</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#0b141a;color:#e9edef;display:flex;height:100vh}.lista{width:320px;background:#111b21;border-right:1px solid #222e35;display:flex;flex-direction:column}.header{background:#202c33;padding:15px;color:#38bdf8;font-size:1.25rem;font-weight:bold}.buscador-caja{padding:10px;border-bottom:1px solid #222e35}.buscador{width:100%;padding:9px;border-radius:8px;border:none;background:#202c33;color:#e9edef;outline:none}.items-contenedor{flex:1;overflow-y:auto}.item{padding:13px;border-bottom:1px solid #222e35;cursor:pointer;display:flex;gap:12px;align-items:center}.item:hover,.item.activo{background:#2a3942}.icono{font-size:1.4rem;background:#202c33;padding:8px;border-radius:50%}.item p{color:#8696a0;font-size:.8rem;margin-top:2px}.sin-resultados{display:none;text-align:center;color:#8696a0;padding:20px}.chat{flex:1;display:flex;flex-direction:column}.vacio{flex:1;display:flex;align-items:center;justify-content:center;color:#8696a0;text-align:center;padding:20px}.detalle{display:none;flex-direction:column;height:100%}.top{background:#202c33;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}.btn{background:#374151;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}.mensajes{padding:20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}.burbuja{background:#202c33;padding:14px;border-radius:0 12px 12px 12px;max-width:600px;border-left:4px solid #38bdf8;line-height:1.45}.burbuja b{color:#38bdf8;display:block;margin-bottom:4px}.btn-oficial{display:inline-block;margin-top:6px;background:#38bdf8;color:#0b141a;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:bold}@media(max-width:700px){.lista{width:100%}.chat{display:none;position:fixed;inset:0;background:#0b141a}.chat.abierto{display:flex}}</style></head><body>
+<div class="lista"><div class="header">🎮 PapoiGames (50)</div><div class="buscador-caja"><input class="buscador" id="q" placeholder="🔍 Buscar juego..." onkeyup="filtrar()"></div><div class="items-contenedor" id="lista"></div><div class="sin-resultados" id="vacio">No se encontró ese juego</div></div>
+<div class="chat" id="panel"><div class="vacio" id="inicio"><h2>Selecciona un juego para ver su ficha</h2></div><div class="detalle" id="info"><div class="top"><b id="t" style="font-size:1.15rem"></b><button class="btn" onclick="cerrar()">✕ Cerrar</button></div><div class="mensajes"><div class="burbuja"><b>📖 ¿De qué trata?</b><span id="d"></span></div><div class="burbuja"><b>🏢 Desarrollador</b><span id="c"></span></div><div class="burbuja"><b>🕹️ Plataformas</b><span id="p"></span></div><div class="burbuja"><b>🌐 Sitio Oficial</b><a id="u" href="#" target="_blank" class="btn-oficial">Ir a la página oficial ↗</a></div></div></div></div>
 <script>
 const J=[
-  ["🌴","Grand Theft Auto VI","Mundo abierto • Rockstar","Historia criminal de Lucia y Jason en Leonida y Vice City.","Rockstar Games","PS5, Xbox Series X|S","https://rockstargames.com"],
-  ["🦾","Cyberpunk 2077","RPG futurista • CD Projekt","RPG de acción en Night City lleno de implantes cibernéticos.","CD Projekt Red","PC, PS5, Xbox Series, Switch 2","https://cyberpunk.net"],
-  ["💍","Elden Ring","Fantasía oscura • FromSoftware","RPG de acción y exploración en las Tierras Intermedias.","FromSoftware","PC, PlayStation, Xbox, Switch 2","https://bandainamcoent.com"],
-  ["🤠","Red Dead Redemption 2","Aventura del Oeste • Rockstar","Historia de Arthur Morgan y su banda en 1899.","Rockstar Games","PC, PlayStation, Xbox","https://rockstargames.com"],
-  ["🎯","Valorant","Shooter táctico • Riot Games","Disparos tácticos 5v5 con agentes y habilidades únicas.","Riot Games","PC, PS5, Xbox Series X|S","https://playvalorant.com"],
-  ["⚔️","League of Legends","MOBA competitivo • Riot Games","Batallas estratégicas 5v5 para destruir el nexo rival.","Riot Games","PC, Mac","https://leagueoflegends.com"],
-  ["🪂","Call of Duty: Warzone","Battle Royale • Activision","Combate masivo gratuito con armas personalizables.","Activision","PC, PlayStation, Xbox","https://callofduty.com"],
-  ["🪓","God of War Ragnarök","Acción mitológica • Santa Monica","Kratos y Atreus enfrentan dioses en los Nueve Reinos.","Santa Monica Studio","PC, PS4, PS5","https://playstation.com"],
-  ["🐺","The Witcher 3","RPG de fantasía • CD Projekt","Caza monstruos como Geralt de Rivia buscando a Ciri.","CD Projekt Red","PC, PlayStation, Xbox, Switch","https://thewitcher.com"],
-  ["🪡","Hollow Knight: Silksong","Metroidvania • Team Cherry","Aventura de acción con Hornet en un reino de seda y canto.","Team Cherry","PC, PlayStation, Xbox, Switch","https://hollowknightsilksong.com"],
-  ["🧟","Resident Evil","Terror y supervivencia","Enfrenta brotes virales y zombis de Umbrella.","Capcom","PC, PlayStation, Xbox, Switch","https://residentevil.com"],
-  ["🚔","GTA V","Mundo abierto y acción","Explora Los Santos con tres protagonistas y GTA Online.","Rockstar Games","PC, PlayStation, Xbox","https://rockstargames.com"],
-  ["🟥","Roblox","Creación y multijugador","Plataforma global para crear y jugar millones de mundos.","Roblox Corporation","PC, Celulares, Xbox, PlayStation","https://roblox.com"],
-  ["🏗️","Fortnite","Battle Royale","100 jugadores en una isla con construcción, Cero Construcción y Creativo.","Epic Games","PC, PlayStation, Xbox, Switch, Android","https://fortnite.com"],
-  ["⛏️","Minecraft","Construcción y supervivencia","Aventuras con bloques en mundos infinitos.","Mojang Studios","PC, PlayStation, Xbox, Switch, Celulares","https://minecraft.net"],
-  ["👑","Clash Royale","Estrategia y cartas","Duelos de cartas en tiempo real para derribar torres.","Supercell","Android, iOS","https://supercell.com"],
-  ["⭐","Brawl Stars","Acción multijugador","Batallas rápidas 3v3 con personajes desbloqueables.","Supercell","Android, iOS","https://supercell.com"],
-  ["🥔","Pou","Mascota virtual","Alimenta, viste y juega minijuegos con tu propio Pou.","Zakeh","Android, iOS","https://pou.me"],
-  ["🐾","Furry Love","Novela visual y puzles","Juego casual de puzles deslizantes y novela visual indie.","Furry Dreams Lab","PC","https://epicgames.com"]
+["🌴","Grand Theft Auto VI","Mundo abierto","Historia criminal de Lucia y Jason en Leonida y Vice City dentro del mundo abierto más detallado de Rockstar.","Rockstar Games","PS5, Xbox Series X|S","https://rockstargames.com"],
+["🦾","Cyberpunk 2077","RPG futurista","RPG de acción en Night City, una megalópolis futurista obsesionada con el poder y las mejoras cibernéticas.","CD Projekt Red","PC, PS5, Xbox Series, Switch 2","https://cyberpunk.net"],
+["💍","Elden Ring","Fantasía oscura","Aventura de rol y acción en las Tierras Intermedias creada por Miyazaki y George R. R. Martin con jefes épicos.","FromSoftware","PC, PlayStation, Xbox, Switch 2","https://bandainamcoent.com"],
+["🤠","Red Dead Redemption 2","Aventura del Oeste","Historia de Arthur Morgan y la banda de Van der Linde huyendo por Estados Unidos en 1899 tras un atraco fallido.","Rockstar Games","PC, PlayStation, Xbox","https://rockstargames.com"],
+["🎯","Valorant","Shooter táctico","Juego competitivo gratuito de disparos tácticos 5v5 donde la puntería se une a habilidades únicas de agentes.","Riot Games","PC, PS5, Xbox Series X|S","https://playvalorant.com"],
+["⚔️","League of Legends","MOBA competitivo","Batallas estratégicas por equipos donde cinco campeones con poderes únicos luchan por destruir el nexo rival.","Riot Games","PC, Mac","https://leagueoflegends.com"],
+["🪂","Call of Duty: Warzone","Battle Royale","Combate masivo gratuito en mapas gigantes con Battle Royale, Resurgimiento y armamento personalizable.","Activision","PC, PlayStation, Xbox","https://callofduty.com"],
+["🪓","God of War Ragnarök","Acción mitológica","Kratos y Atreus recorren los Nueve Reinos nórdicos enfrentando dioses y monstruos antes del fin del mundo.","Santa Monica Studio","PC, PS4, PS5","https://playstation.com"],
+["🐺","The Witcher 3","RPG de fantasía","Encarna al brujo Geralt de Rivia cazando monstruos por un continente en guerra mientras busca a Ciri.","CD Projekt Red","PC, PlayStation, Xbox, Switch","https://thewitcher.com"],
+["🪡","Hollow Knight: Silksong","Metroidvania","Aventura de acción en 2D donde controlas a Hornet explorando un nuevo reino gobernado por la seda y el canto.","Team Cherry","PC, PlayStation, Xbox, Switch","https://hollowknightsilksong.com"],
+["🧟","Resident Evil","Terror y supervivencia","Saga de terror donde enfrentas brotes virales, zombis y criaturas de Umbrella gestionando munición limitada.","Capcom","PC, PlayStation, Xbox, Switch","https://residentevil.com"],
+["🚔","GTA V","Mundo abierto","Explora Los Santos alternando entre tres protagonistas con historias entrelazadas y juega en GTA Online.","Rockstar Games","PC, PlayStation, Xbox","https://rockstargames.com"],
+["🟥","Roblox","Creación y juegos","Plataforma global donde millones de jugadores crean y comparten sus propios mundos y minijuegos.","Roblox Corp.","PC, Celulares, Xbox, PlayStation","https://roblox.com"],
+["🏗️","Fortnite","Battle Royale","100 jugadores caen en una isla para ser el último en pie con modos Construcción, Cero Construcción y Creativo.","Epic Games","PC, PlayStation, Xbox, Switch, Android","https://fortnite.com"],
+["⛏️","Minecraft","Construcción y supervivencia","Aventuras con bloques en mundos infinitos donde puedes minar recursos, fabricar objetos y construir sin límites.","Mojang Studios","PC, PlayStation, Xbox, Switch, Celulares","https://minecraft.net"],
+["👑","Clash Royale","Estrategia y cartas","Duelos en tiempo real armando mazos de tropas y hechizos del universo Clash para derribar torres rivales.","Supercell","Android, iOS","https://supercell.com"],
+["⭐","Brawl Stars","Acción multijugador","Batallas rápidas 3v3 y supervivencia con decenas de Brawlers desbloqueables y súper ataques únicos.","Supercell","Android, iOS","https://supercell.com"],
+["🥔","Pou","Mascota virtual","Cuida a tu propia mascota alienígena alimentándola, bañándola, vistiéndola y jugando minijuegos divertidos.","Zakeh","Android, iOS","https://pou.me"],
+["🐾","Furry Love","Novela visual y puzles","Juego casual de puzles deslizantes y novela visual indie con ilustraciones y personajes antropomórficos.","Furry Dreams Lab","PC","https://epicgames.com"],
+["🔥","Free Fire","Battle Royale móvil","Partidas rápidas de 10 minutos para 50 jugadores en una isla buscando armas y usando habilidades.","Garena","Android, iOS","https://garena.com"],
+["⚽","EA Sports FC 25","Fútbol y deportes","Simulador de fútbol con ligas y clubes reales, modo Carrera, Ultimate Team y partidos multijugador.","EA Sports","PC, PlayStation, Xbox, Switch","https://ea.com"],
+["🗡️","Zelda: Tears of the Kingdom","Aventura y exploración","Explora la tierra, cielos y subsuelo de Hyrule construyendo vehículos y armas mágicas con Link.","Nintendo","Nintendo Switch","https://nintendo.com"],
+["🍄","Super Mario Bros. Wonder","Plataformas 2D","Aventura de Mario donde las Flores Maravilla transforman los niveles y cambian las reglas del juego.","Nintendo","Nintendo Switch","https://nintendo.com"],
+["🕷️","Marvel's Spider-Man 2","Superhéroes","Balancéate por Nueva York controlando a Peter Parker y Miles Morales para detener a Kraven y Venom.","Insomniac Games","PC, PlayStation 5","https://playstation.com"],
+["🌿","The Last of Us Part I","Aventura dramática","Joel y Ellie cruzan unos Estados Unidos postapocalípticos infectados por un hongo mortal para sobrevivir.","Naughty Dog","PC, PlayStation 5","https://playstation.com"],
+["🔫","Counter-Strike 2","Shooter competitivo","Disparos tácticos por equipos donde terroristas y antiterroristas compiten por plantar o desactivar la bomba.","Valve","PC","https://counter-strike.net"],
+["✨","Genshin Impact","RPG de mundo abierto","Viaja por el mundo mágico de Teyvat reuniendo personajes elementales y resolviendo acertijos.","HoYoverse","PC, PS4, PS5, Xbox, Celulares","https://hoyoverse.com"],
+["🚀","Among Us","Deducción social","Repara una nave espacial en equipo mientras descubres quiénes son los impostores antes de que te eliminen.","Innersloth","PC, PlayStation, Xbox, Switch, Celulares","https://innersloth.com"],
+["🚗","Rocket League","Fútbol con autos","Conduce autos con propulsores de cohete para golpear un balón gigante y anotar goles acrobáticos.","Psyonix","PC, PlayStation, Xbox, Switch","https://rocketleague.com"],
+["👻","Five Nights at Freddy's","Terror y suspenso","Sobrevive a turnos nocturnos como guardia vigilando cámaras y cerrando puertas ante los animatrónicos.","Scott Cawthon","PC, PlayStation, Xbox, Switch, Celulares","https://scottgames.com"],
+["🎲","Baldur's Gate 3","RPG táctico","Aventura de rol basada en Calabozos y Dragones donde tus decisiones y tiradas de dados cambian la historia.","Larian Studios","PC, PlayStation 5, Xbox Series X|S","https://baldursgate3.game"],
+["🐒","Black Myth: Wukong","Acción mitológica","RPG inspirado en la mitología china donde encarnas al Predestinado usando un bastón mágico contra dioses.","Game Science","PC, PlayStation 5, Xbox Series X|S","https://heishenhua.com"],
+["🪖","Apex Legends","Battle Royale","Shooter gratuito por escuadrones de tres jugadores donde cada Leyenda posee habilidades tácticas únicas.","Respawn","PC, PlayStation, Xbox, Switch","https://ea.com"],
+["🛡️","Overwatch 2","Hero Shooter 5v5","Combates por equipos llenos de acción eligiendo héroes de tanque, daño o apoyo para cumplir objetivos.","Blizzard","PC, PlayStation, Xbox, Switch","https://blizzard.com"],
+["🧱","Terraria","Aventura 2D","Excava minerales raros, construye casas para aldeanos y derrota jefes gigantescos en un mundo sandbox 2D.","Re-Logic","PC, PlayStation, Xbox, Switch, Celulares","https://terraria.org"],
+["🌱","Stardew Valley","Simulación de granja","Hereda una granja en el valle, cultiva cosechas, cría animales, explora minas y haz amistad con vecinos.","ConcernedApe","PC, PlayStation, Xbox, Switch, Celulares","https://stardewvalley.net"],
+["🦔","Sonic Frontiers","Velocidad y plataformas","Corre a velocidades supersónicas por las islas Starfall resolviendo desafíos y enfrentando titanes.","SEGA","PC, PlayStation, Xbox, Switch","https://sonicthehedgehog.com"],
+["🐉","Dragon Ball: Sparking! ZERO","Peleas anime 3D","Combates destructivos en arenas gigantes con más de 180 luchadores de Dragon Ball y transformaciones.","Spike Chunsoft","PC, PlayStation 5, Xbox Series X|S","https://bandainamcoent.com"],
+["⚡","Pokémon Escarlata y Púrpura","RPG de criaturas","Recorre libremente la región de Paldea atrapando y entrenando Pokémon para conquistar gimnasios.","Game Freak","Nintendo Switch","https://pokemon.com"],
+["🏎️","Mario Kart 8 Deluxe","Carreras arcade","Compite en decenas de pistas con gravedad cero, atajos y objetos locos contra amigos en línea o local.","Nintendo","Nintendo Switch","https://nintendo.com"],
+["👊","Mortal Kombat 1","Lucha y acción","Reinicio de la saga Mortal Kombat con sistema de luchadores Kameo, historia cinematográfica y combates.","NetherRealm","PC, PlayStation 5, Xbox Series, Switch","https://mortalkombat.com"],
+["🥋","Street Fighter 6","Lucha arcade","Clásico de peleas con estilo urbano, controles modernos y un modo historia para crear tu propio luchador.","Capcom","PC, PlayStation, Xbox","https://streetfighter.com"],
+["🥊","Tekken 8","Lucha 3D","Torneo del Puño de Hierro con combates agresivos, escenarios destructibles y el duelo de Jin contra Kazuya.","Bandai Namco","PC, PlayStation 5, Xbox Series X|S","https://tekken.com"],
+["🌌","Starfield","RPG espacial","Explora más de mil planetas, diseña tu nave espacial y únete a facciones galácticas en el espacio.","Bethesda","PC, Xbox Series X|S","https://bethesda.net"],
+["🏔️","Skyrim","RPG de fantasía","Conviértete en el Sangre de Dragón en la región helada de Skyrim explorando mazmorras y usando magia.","Bethesda","PC, PlayStation, Xbox, Switch","https://bethesda.net"],
+["☢️","Fallout 4","RPG postapocalíptico","Sal de un refugio nuclear en una Boston devastada, construye asentamientos y sobrevive a mutantes.","Bethesda","PC, PlayStation, Xbox","https://bethesda.net"],
+["🤖","Helldivers 2","Shooter cooperativo","Defiende la Supertierra en misiones cooperativas caóticas contra hordas de insectos alienígenas y robots.","Arrowhead","PC, PlayStation 5","https://playstation.com"],
+["🕵️","Dead by Daylight","Terror asimétrico 4v1","Cuatro supervivientes reparan generadores para escapar mientras un asesino los caza en mapas tenebrosos.","Behaviour","PC, PlayStation, Xbox, Switch, Celulares","https://deadbydaylight.com"],
+["🫧","Fall Guys","Party Royale","Compite en circuitos de obstáculos coloridos contra decenas de jugadores hasta ganar la corona.","Mediatonic","PC, PlayStation, Xbox, Switch, Celulares","https://fallguys.com"],
+["🐛","Lethal Company","Terror cooperativo","Explora lunas industriales abandonadas en equipo recolectando chatarra para cumplir la cuota sin morir.","Zeekerss","PC","https://itch.io"]
 ];
 const L=document.getElementById('lista');
-J.forEach((g,i)=>{
-  L.innerHTML+=`<div class="item" onclick="ver(this,${i})"><span class="icono">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></div>`;
-});
-function filtrar(){
-  const txt=document.getElementById('q').value.toLowerCase();
-  let v=0;
-  document.querySelectorAll('.item').forEach(el=>{
-    const ok=el.innerText.toLowerCase().includes(txt);
-    el.style.display=ok?'flex':'none';if(ok)v++;
-  });
-  document.getElementById('vacio').style.display=v?'none':'block';
-}
-function ver(el,i){
-  document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));
-  el.classList.add('activo');
-  const g=J[i];
-  document.getElementById('t').innerText=g[0]+' '+g[1];
-  document.getElementById('d').innerText=g[3];
-  document.getElementById('c').innerText=g[4];
-  document.getElementById('p').innerText=g[5];
-  document.getElementById('u').href=g[6];
-  document.getElementById('inicio').style.display='none';
-  document.getElementById('info').style.display='flex';
-  document.getElementById('panel').classList.add('abierto');
-}
-function cerrar(){
-  document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));
-  document.getElementById('info').style.display='none';
-  document.getElementById('inicio').style.display='flex';
-  document.getElementById('panel').classList.remove('abierto');
-}
-</script>
-</body>
-</html>
+J.forEach((g,i)=>{L.innerHTML+=`<div class="item" onclick="ver(this,${i})"><span class="icono">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></div>`;});
+function filtrar(){const txt=document.getElementById('q').value.toLowerCase();let v=0;document.querySelectorAll('.item').forEach(el=>{const ok=el.innerText.toLowerCase().includes(txt);el.style.display=ok?'flex':'none';if(ok)v++;});document.getElementById('vacio').style.display=v?'none':'block';}
+function ver(el,i){document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));el.classList.add('activo');const g=J[i];document.getElementById('t').innerText=g[0]+' '+g[1];document.getElementById('d').innerText=g[3];document.getElementById('c').innerText=g[4];document.getElementById('p').innerText=g[5];document.getElementById('u').href=g[6];document.getElementById('inicio').style.display='none';document.getElementById('info').style.display='flex';document.getElementById('panel').classList.add('abierto');}
+function cerrar(){document.querySelectorAll('.item').forEach(x=>x.classList.remove('activo'));document.getElementById('info').style.display='none';document.getElementById('inicio').style.display='flex';document.getElementById('panel').classList.remove('abierto');}
+</script></body></html>
