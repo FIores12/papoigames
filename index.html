@@ -194,7 +194,6 @@
 </head>
 <body>
 
-    <!-- Lista izquierda de juegos -->
     <div class="lista-juegos">
         <div class="encabezado-lista">
             <h1>🎮 PapoiGames</h1>
@@ -234,7 +233,6 @@
         </div>
     </div>
 
-    <!-- Panel derecho tipo chat -->
     <div class="vista-detalle" id="panelDerecho">
         <div class="pantalla-vacia" id="pantallaInicio">
             <h2>PapoiGames Web</h2>
@@ -295,3 +293,44 @@
                 titulo: 'Roblox',
                 subtitulo: 'Plataforma de Juegos • Multijugador masivo',
                 descripcion: 'Una plataforma global donde millones de jugadores crean y comparten sus propios mundos y minijuegos. Desde carreras de obstáculos (Obbys) y simuladores hasta juegos de rol y disparos.',
+                extra: 'Desarrollado por Roblox Corporation. Género: Sandbox, creación de juegos y multijugador en línea.',
+Usa el código con precaución.
+plataformas: ['PC', 'Celulares (Android / iOS)', 'Xbox', 'PlayStation']
+},
+fortnite: {
+icono: '🪂',
+titulo: 'Fortnite',
+subtitulo: 'Battle Royale y Creativo • Epic Games',
+descripcion: 'Salta desde el autobús de batalla a una isla junto a 100 jugadores y lucha por ser el último en pie. Incluye modos con construcción, Cero Construcción, LEGO Fortnite, carreras y mapas creados por la comunidad.',
+extra: 'Desarrollado por Epic Games. Género: Battle Royale, disparos en tercera persona y supervivencia.',
+plataformas: ['PC', 'PlayStation', 'Xbox', 'Nintendo Switch', 'Android']
+}
+};
+function abrirJuego(elemento, clave) {
+const juego = juegos[clave];
+if (!juego) return;
+document.querySelectorAll('.item-juego').forEach(el => el.classList.remove('activo'));
+elemento.classList.add('activo');
+document.getElementById('iconoBarra').innerText = juego.icono;
+document.getElementById('tituloBarra').innerText = juego.titulo;
+document.getElementById('subtituloBarra').innerText = juego.subtitulo;
+document.getElementById('descripcionJuego').innerText = juego.descripcion;
+document.getElementById('datosExtra').innerText = juego.extra;
+const contenedorPlataformas = document.getElementById('listaPlataformas');
+contenedorPlataformas.innerHTML = '';
+juego.plataformas.forEach(plat => {
+const span = document.createElement('span');
+span.className = 'etiqueta';
+span.innerText = plat;
+contenedorPlataformas.appendChild(span);
+});
+document.getElementById('pantallaInicio').style.display = 'none';
+document.getElementById('detalleJuego').style.display = 'flex';
+document.getElementById('panelDerecho').classList.add('abierto');
+}
+function cerrarJuego() {
+document.querySelectorAll('.item-juego').forEach(el => el.classList.remove('activo'));
+document.getElementById('detalleJuego').style.display = 'none';
+document.getElementById('pantallaInicio').style.display = 'flex';
+document.getElementById('panelDerecho').classList.remove('abierto');
+}
